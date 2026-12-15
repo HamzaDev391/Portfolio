@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3FB950"/>
+      <stop offset="1" stop-color="#58A6FF"/>
+    </linearGradient>
+    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3FB950" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#58A6FF" stop-opacity=".04"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0D1117"/>
+  <circle cx="1090" cy="60" r="260" fill="url(#wash)"/>
+  <rect x="54" y="42" width="1092" height="546" rx="18" fill="#161B22" stroke="#30363D" stroke-width="2"/>
+  <path d="M72 42h1056a18 18 0 0 1 18 18v48H54V60a18 18 0 0 1 18-18Z" fill="#1B222C"/>
+  <circle cx="85" cy="80" r="8" fill="#F47067"/>
+  <circle cx="112" cy="80" r="8" fill="#DDBA62"/>
+  <circle cx="139" cy="80" r="8" fill="#3FB950"/>
+  <text x="600" y="86" text-anchor="middle" fill="#A8B3C2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">hamza@portfolio:~</text>
+  <rect x="100" y="155" width="84" height="84" rx="16" fill="#0D1117" stroke="#30363D" stroke-width="2"/>
+  <text x="142" y="210" text-anchor="middle" fill="#E6EDF3" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-3">mh</text>
+  <circle cx="169" cy="223" r="5" fill="#3FB950"/>
+  <text x="100" y="304" fill="#E6EDF3" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="700" letter-spacing="-2">Muhammad Hamza</text>
+  <rect x="100" y="334" width="72" height="4" rx="2" fill="url(#accent)"/>
+  <text x="100" y="390" fill="#A8B3C2" font-family="Inter, Arial, sans-serif" font-size="26">Software Developer</text>
+  <text x="100" y="431" fill="#A8B3C2" font-family="Inter, Arial, sans-serif" font-size="21">Cross-platform applications · Backend integration · System design</text>
+  <text x="100" y="510" fill="#3FB950" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">&gt; building useful software, one thoughtful detail at a time.</text>
+  <text x="1090" y="542" text-anchor="end" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">hamza-linux-portfolio.vercel.app</text>
+</svg>

@@ -13,6 +13,7 @@ export default function HomePage() {
     name: profile.name,
     jobTitle: profile.headline,
     email: profile.email,
+    image: `${siteUrl}/og-image.png`,
     address: { "@type": "PostalAddress", addressLocality: "Peshawar", addressCountry: "PK" },
     url: siteUrl,
     sameAs: [profile.github, profile.linkedin],

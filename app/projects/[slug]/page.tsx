@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Github } from "lucide-react";
 import { projects } from "@/data/portfolio";
+import { siteUrl } from "@/lib/site";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return projects.map(({ slug }) => ({ slug })); }
@@ -11,7 +12,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
   if (!project) return {};
-  return { title: project.name, description: project.summary, alternates: { canonical: `/projects/${project.slug}/` }, openGraph: { title: `${project.name} | Muhammad Hamza`, description: project.summary, type: "article" } };
+  const canonical = `${siteUrl}/projects/${project.slug}/`;
+  return {
+    title: project.name,
+    description: project.summary,
+    alternates: { canonical },
+    openGraph: {
+      title: `${project.name} | Muhammad Hamza`,
+      description: project.summary,
+      type: "article",
+      url: canonical,
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Muhammad Hamza — Software Developer" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.name} | Muhammad Hamza`,
+      description: project.summary,
+      images: ["/og-image.png"],
+    },
+  };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {

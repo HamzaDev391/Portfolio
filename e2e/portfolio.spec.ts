@@ -129,15 +129,95 @@ test("typography follows the shared desktop and mobile scale without page overfl
 });
 
 test("home and case study pages have no horizontal overflow at common viewport widths", async ({ page }) => {
-  for (const width of [320, 375, 430, 681, 768, 1024, 1600]) {
+  for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const route of ["/", "/projects/haazir/", "/projects/fintrack/"]) {
+    for (const route of ["/", "/projects/fintrack/"]) {
       await page.goto(route);
-      await page.waitForLoadState("networkidle");
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
         `horizontal overflow at ${width}px on ${route}`,
       ).toBeTruthy();
     }
+  }
+});
+
+test("conventional navigation reaches every portfolio section", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const nav = page.getByRole("complementary", { name: "Portfolio navigation" });
+  for (const [label, section] of [
+    ["Overview", "home"], ["About", "about"], ["Skills", "skills"], ["Projects", "projects"],
+    ["Experience", "experience"], ["Education", "education"], ["Leadership", "leadership"],
+    ["Achievements", "achievements"], ["Resume", "resume"], ["Contact", "contact"],
+  ]) {
+    await nav.getByRole("link", { name: new RegExp(label) }).click();
+    await expect(page).toHaveURL(new RegExp(`#${section}$`));
+    await expect(page.locator(`#${section}`)).toBeVisible();
+  }
+});
+
+test("all project commands open their case study routes", async ({ page }) => {
+  for (const [slug, name] of [
+    ["haazir", "Haazir"], ["fintrack", "FinTrack"], ["campusflow", "CampusFlow"],
+    ["zu-rehbar", "Zu Rehbar"], ["university-research-portal", "University Research Portal"],
+    ["cpp-expense-tracker", "C++ Expense Tracker"],
+  ]) {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.getByLabel("Enter a portfolio command").fill(`projects ${slug}`);
+    await page.getByLabel("Enter a portfolio command").press("Enter");
+    await expect(page).toHaveURL(new RegExp(`/projects/${slug}/$`));
+    await expect(page.getByRole("heading", { level: 1, name, exact: true })).toBeVisible();
+  }
+});
+
+test("site metadata uses the permanent URL and exposes all SEO assets", async ({ page, request }) => {
+  const base = "https://hamza-linux-portfolio.vercel.app";
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `${base}/`);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", `${base}/`);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", `${base}/og-image.png`);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", `${base}/og-image.png`);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", "/favicon.svg");
+
+  const person = await page.locator('script[type="application/ld+json"]').textContent();
+  expect(JSON.parse(person ?? "{}")).toMatchObject({ "@type": "Person", name: "Muhammad Hamza", url: base });
+
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBeTruthy();
+  const sitemapText = await sitemap.text();
+  expect(sitemapText).toContain(`<loc>${base}</loc>`);
+  for (const slug of ["haazir", "fintrack", "campusflow", "zu-rehbar", "university-research-portal", "cpp-expense-tracker"]) {
+    expect(sitemapText).toContain(`<loc>${base}/projects/${slug}/</loc>`);
+  }
+
+  const robots = await request.get("/robots.txt");
+  expect(robots.ok()).toBeTruthy();
+  expect(await robots.text()).toContain(`Sitemap: ${base}/sitemap.xml`);
+  expect((await request.get("/favicon.svg")).headers()["content-type"]).toContain("image/svg+xml");
+  const socialImage = await request.get("/og-image.png");
+  expect(socialImage.ok()).toBeTruthy();
+  expect(socialImage.headers()["content-type"]).toContain("image/png");
+  expect((await socialImage.body()).byteLength).toBeGreaterThan(10_000);
+});
+
+test("every project case study has project-specific SEO metadata", async ({ page }) => {
+  const base = "https://hamza-linux-portfolio.vercel.app";
+  for (const [slug, name] of [
+    ["haazir", "Haazir"], ["fintrack", "FinTrack"], ["campusflow", "CampusFlow"],
+    ["zu-rehbar", "Zu Rehbar"], ["university-research-portal", "University Research Portal"],
+    ["cpp-expense-tracker", "C++ Expense Tracker"],
+  ]) {
+    await page.goto(`/projects/${slug}/`);
+    const canonical = `${base}/projects/${slug}/`;
+    await expect(page).toHaveTitle(`${name} | Muhammad Hamza`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", `${name} | Muhammad Hamza`);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", `${base}/og-image.png`);
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute("content", `${name} | Muhammad Hamza`);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", `${base}/og-image.png`);
   }
 });

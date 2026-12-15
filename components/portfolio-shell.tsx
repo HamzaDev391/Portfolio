@@ -10,7 +10,7 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   return <>
     <header className="topbar">
-      <Link className="brand" href="/#home" aria-label="Muhammad Hamza, home"><span className="brand-mark">mh<span>.</span></span><span>Muhammad Hamza</span></Link>
+      <Link className="brand" href="/#home" aria-label="mh. Muhammad Hamza, home"><span className="brand-mark" aria-hidden="true">mh<span>.</span></span><span>Muhammad Hamza</span></Link>
       <div className="top-links"><a href={`mailto:${profile.email}`}>Email</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub</a><a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a><Link className="resume-top" href="/#resume">Resume <span aria-hidden="true">↗</span></Link></div>
       <button className="mobile-menu-toggle" type="button" aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen((open) => !open)}>{mobileOpen ? "Close" : "Menu"}</button>
     </header>

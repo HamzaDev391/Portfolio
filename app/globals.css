@@ -58,6 +58,7 @@ body{font-size:var(--type-body);line-height:var(--line-body)}
 .heading-note,.fact-panel span,.course-label,.project-number,.private-label,
 .resume-item p,.footer,.footer a,.statusbar,.back-link,.private-note,
 .detail-home,.nav-group-label,.terminal-hint,.terminal-focus{color:var(--text-secondary)}
+.hero-meta,.enter-hint{color:var(--text-secondary)}
 @media(max-width:680px){
   :root{
     --type-body:17px;

@@ -2,12 +2,15 @@
 
 A responsive, accessible portfolio for Muhammad Hamza, a Computer Science undergraduate and cross-platform application developer. The workstation-inspired interface pairs conventional section navigation with a simulated, deterministic terminal.
 
+**Production:** [hamza-linux-portfolio.vercel.app](https://hamza-linux-portfolio.vercel.app)
+
 ## Stack
 
 - Next.js App Router with static export
 - React and strict TypeScript
 - Tailwind CSS 4, with a small custom CSS design system
 - Motion for React and Lucide React
+- Vercel Web Analytics (cookieless page views) and Speed Insights (Core Web Vitals)
 - pnpm, Vitest, Playwright and ESLint
 
 ## Local development
@@ -50,7 +53,9 @@ The terminal accepts the predefined commands in `lib/terminal.ts`, including `he
 
 ## Deployment
 
-The site uses Next.js static export (`out/`), which can be deployed on Vercel or another static host. Import the repository in Vercel and use the default Next.js build settings; Vercel detects the framework and serves the generated routes. No backend is required. Vercel provides the deployment URL for SEO metadata automatically; set `NEXT_PUBLIC_SITE_URL` to the production URL when a custom domain is configured.
+The site uses Next.js static export (`out/`), which can be deployed on Vercel or another static host. Import the repository in Vercel and use the default Next.js build settings; Vercel detects the framework and serves the generated routes. No backend is required. The canonical production URL is `https://hamza-linux-portfolio.vercel.app`; `NEXT_PUBLIC_SITE_URL` can override it at build time when the production domain changes.
+
+The Vercel project should have **Web Analytics** and **Speed Insights** enabled in its dashboard for their scripts to collect production data. Both are available on Hobby within their included usage limits (Web Analytics: 50,000 events; Speed Insights: 10,000 data points for one project). The `vercel.json` file adds baseline security headers to static responses. `public/favicon.svg` and `public/og-image.png` provide the MH favicon and social sharing card.
 
 For a local production preview:
 

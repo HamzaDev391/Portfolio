@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { completeCommand, parseCommand } from "@/lib/terminal";
+import { commands, completeCommand, parseCommand } from "@/lib/terminal";
 
 describe("portfolio terminal", () => {
   it("normalizes case and whitespace", () => {
     expect(parseCommand("  WHOAMI   ").text).toContain("Muhammad Hamza");
+  });
+
+  it.each(commands)("recognizes the supported command: %s", (command) => {
+    expect(parseCommand(command).text).not.toContain("Command not found");
   });
 
   it("returns useful suggestions for unknown commands", () => {
