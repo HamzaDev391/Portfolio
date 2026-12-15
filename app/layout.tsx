@@ -10,6 +10,9 @@ const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jet
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: {
+    google: "x1xy6bcD8_sM2CMaCPdrCtOM4ZEDZSirm3k6V-EW4kM",
+  },
   title: { default: "Muhammad Hamza | Software Developer", template: "%s | Muhammad Hamza" },
   description: "Muhammad Hamza is a Computer Science undergraduate and software developer focused on cross-platform applications, backend integration and system design.",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
