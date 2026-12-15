@@ -102,3 +102,42 @@ test("terminal supports command history and keyboard completion", async ({ page 
   await input.press("Tab");
   await expect(input).toHaveValue("projects zu-rehbar ");
 });
+
+test("typography follows the shared desktop and mobile scale without page overflow", async ({ page }) => {
+  for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    if (viewport.width <= 680) await page.getByRole("button", { name: "Menu" }).click();
+
+    const expected = viewport.width <= 680
+      ? { body: "17px", heading: "28px", card: "20px", navigation: "16px", terminal: "15px" }
+      : { body: "18px", heading: "32px", card: "22px", navigation: "16px", terminal: "16px" };
+    await expect(page.locator(".about-copy p").first()).toHaveCSS("font-size", expected.body);
+    await expect(page.locator(".section-heading h2").first()).toHaveCSS("font-size", expected.heading);
+    await expect(page.locator(".project-card h3").first()).toHaveCSS("font-size", expected.card);
+    await expect(page.locator(viewport.width <= 680 ? ".mobile-nav a" : ".side-link").first())
+      .toHaveCSS("font-size", expected.navigation);
+    await expect(page.getByLabel("Enter a portfolio command")).toHaveCSS("font-size", expected.terminal);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+
+    await page.goto("/projects/fintrack/");
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator(".project-detail-summary")).toHaveCSS("font-size", expected.body);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy();
+  }
+});
+
+test("home and case study pages have no horizontal overflow at common viewport widths", async ({ page }) => {
+  for (const width of [320, 375, 430, 681, 768, 1024, 1600]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of ["/", "/projects/haazir/", "/projects/fintrack/"]) {
+      await page.goto(route);
+      await page.waitForLoadState("networkidle");
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        `horizontal overflow at ${width}px on ${route}`,
+      ).toBeTruthy();
+    }
+  }
+});
