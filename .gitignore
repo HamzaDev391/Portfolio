@@ -8,9 +8,18 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.env*
+!.env.example
 dist
 dist-ssr
+out
+.next
+.vercel
+coverage
+playwright-report
+test-results
 *.local
+*.tsbuildinfo
 
 # Editor directories and files
 .vscode/*
